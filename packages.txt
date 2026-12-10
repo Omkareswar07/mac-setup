@@ -1,0 +1,91 @@
+# ============================================================================
+# packages.txt: everything the installer can offer.
+#
+# Format (one per line, columns separated by spaces):
+#   <type>  <name>  <description>
+#
+# type:
+#   core   built-in step (only "homebrew": Xcode CLI tools + Homebrew)
+#   lang   programming language    (brew install <name>)
+#   brew   command-line tool       (brew install <name>)
+#   cask   Mac app                 (brew install --cask <name>)
+#   task   a script in tasks/      (runs tasks/<name>.sh)
+#
+# Each type gets its own section in the menu (Core, Programming languages,
+# CLI tools, Setup tasks, Apps). Items start sorted alphabetically; reorder them with j/k.
+# Lines starting with # are ignored. Add or remove lines freely.
+# ============================================================================
+
+# --- Core ------------------------------------------------------------------
+core  homebrew             Xcode CLI tools (clang, make, swift) + Homebrew
+
+# --- Programming languages --------------------------------------------------
+# C / C++  (Xcode CLI tools in Core already give you clang and clang++)
+lang  gcc                  GNU C/C++ compilers (gcc-15, g++-15)
+lang  llvm                 Latest Clang, clangd, clang-format
+lang  cmake                Build system for C/C++
+# Java / JVM
+lang  openjdk              Java JDK (java, javac)
+lang  maven                Java build tool
+lang  gradle               Java/Kotlin build tool
+lang  kotlin               Kotlin compiler
+# Rust
+lang  rustup               Rust toolchain (rustc, cargo)
+# JavaScript / TypeScript
+lang  node                 Node.js + npm
+lang  pnpm                 Fast npm alternative
+lang  typescript           TypeScript compiler (tsc)
+lang  bun                  Fast JS runtime + bundler
+lang  deno                 Secure JS/TS runtime
+# Python
+lang  python@3.13          Python 3.13
+# Others
+lang  go                   Go
+lang  ruby                 Ruby (newer than macOS's)
+
+# --- Command-line tools -----------------------------------------------------
+brew  bat                  cat with syntax highlighting
+brew  btop                 Pretty resource monitor
+brew  eza                  Modern ls replacement
+brew  fd                   Fast, simple find
+brew  fzf                  Fuzzy finder
+brew  gh                   GitHub CLI
+brew  git                  Version control
+brew  htop                 Process viewer
+brew  jq                   JSON processor
+brew  lazygit              Terminal UI for git
+brew  ripgrep              Fast grep (rg)
+brew  starship             Fancy shell prompt
+brew  tmux                 Terminal multiplexer
+brew  tree                 Show folders as a tree
+brew  uv                   Fast Python package manager
+brew  wget                 Download files
+brew  yq                   YAML processor
+brew  zoxide               Smarter cd
+
+# --- Apps -------------------------------------------------------------------
+cask  arc                  Arc browser
+cask  bitwarden            Password manager
+cask  brave-browser        Brave browser
+cask  cloudflare-warp      Cloudflare WARP (1.1.1.1 VPN)
+cask  dockdoor             Window previews in the Dock
+cask  magicquit            Quit apps you haven't used in a while
+cask  notchi               Make the MacBook notch useful
+cask  vlc                  Plays any video
+cask  whatsapp             WhatsApp desktop
+cask  claude               Claude desktop app
+cask  cursor               AI code editor
+cask  docker-desktop       Docker containers
+cask  font-jetbrains-mono-nerd-font  Coding font with icons
+cask  ghostty              Fast terminal
+cask  google-chrome        Chrome browser
+cask  iterm2               Terminal (classic)
+cask  obsidian             Markdown notes
+cask  raycast              Spotlight replacement
+cask  rectangle            Window snapping
+cask  stats                System stats in menu bar
+cask  visual-studio-code   Code editor
+
+# --- Setup tasks ------------------------------------------------------------
+task  git-config           Git name/email + SSH key
+task  macos-defaults       Dock, Finder, keyboard tweaks
