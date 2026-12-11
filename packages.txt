@@ -22,26 +22,25 @@ core  homebrew             Xcode CLI tools (clang, make, swift) + Homebrew
 # --- Programming languages --------------------------------------------------
 # C / C++  (Xcode CLI tools in Core already give you clang and clang++)
 lang  gcc                  GNU C/C++ compilers (gcc-15, g++-15)
-lang  llvm                 Latest Clang, clangd, clang-format
 lang  cmake                Build system for C/C++
-# Java / JVM
-lang  openjdk              Java JDK (java, javac)
-lang  maven                Java build tool
-lang  gradle               Java/Kotlin build tool
-lang  kotlin               Kotlin compiler
-# Rust
-lang  rustup               Rust toolchain (rustc, cargo)
-# JavaScript / TypeScript
-lang  node                 Node.js + npm
-lang  pnpm                 Fast npm alternative
-lang  typescript           TypeScript compiler (tsc)
-lang  bun                  Fast JS runtime + bundler
-lang  deno                 Secure JS/TS runtime
 # Python
 lang  python@3.13          Python 3.13
-# Others
+# Go
 lang  go                   Go
-lang  ruby                 Ruby (newer than macOS's)
+# Rust (rustup sets up the stable toolchain and PATH)
+lang  rust                 Rust compiler and Cargo
+lang  rustup               Rust toolchain installer (runs rustup default stable)
+# JavaScript / TypeScript
+lang  bun                  Fast JavaScript runtime, bundler and package manager
+lang  node                 Node.js JavaScript runtime (node, npm)
+lang  typescript           TypeScript compiler (tsc)
+# Swift / Kotlin
+lang  swift                Swift toolchain
+lang  kotlin               Kotlin compiler
+# Java (the installer links the JDK into macOS)
+lang  openjdk              Java Development Kit (java, javac)
+# Other
+lang  pari                 PARI/GP calculator (gp)
 
 # --- Command-line tools -----------------------------------------------------
 brew  bat                  cat with syntax highlighting
@@ -55,11 +54,8 @@ brew  htop                 Process viewer
 brew  jq                   JSON processor
 brew  lazygit              Terminal UI for git
 brew  ripgrep              Fast grep (rg)
-brew  starship             Fancy shell prompt
 brew  tmux                 Terminal multiplexer
-brew  tree                 Show folders as a tree
 brew  uv                   Fast Python package manager
-brew  wget                 Download files
 brew  yq                   YAML processor
 brew  zoxide               Smarter cd
 
