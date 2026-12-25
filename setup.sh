@@ -272,6 +272,73 @@ echo
 [[ "$DRY_RUN" == true ]] && echo "${PURPLE}══ DRY RUN: no changes will be made ══${RESET}"
 echo "Installing ${total} item(s), in the order shown in the menu."
 
+# --- Password, asked once up front with an alert sound -----------------------------------------
+# Homebrew, some apps and the Java link need your password. Asking for it here,
+# once, means the rest of the run never stops to wait for it. A bell rings when
+# the prompt appears; with no answer it rings 3 times at 10s, 3 at 20s, then
+# 3 every minute until you answer.
+ALERT_SOUND="${ALERT_SOUND:-/System/Library/Sounds/Glass.aiff}"
+
+ring() {   # $1 = how many bells, each starting 0.6s after the last ("ding-ding-ding")
+    local i
+    for (( i = 0; i < $1; i++ )); do
+        (( i > 0 )) && sleep 0.6
+        if [[ -f "$ALERT_SOUND" ]] && command -v afplay &>/dev/null; then
+            afplay "$ALERT_SOUND" &   # let it ring out while the next one starts
+        else
+            printf '\a' > /dev/tty
+        fi
+    done
+}
+
+bell_schedule() {   # 1 bell now, 3 at 10s, 3 at 20s, then 3 every minute
+    local start=$SECONDS t=0 next
+    at() { next=$(( $1 - (SECONDS - start) )); (( next > 0 )) && sleep "$next"; }
+    ring 1
+    at 10; ring 3
+    at 20; ring 3
+    t=20
+    while true; do t=$(( t + 60 )); at "$t"; ring 3; done
+}
+
+needs_password() {   # true if anything ticked may ask for it
+    local idx
+    for idx in "${ORDER[@]}"; do
+        (( SEL[idx] )) || continue
+        case "${TYPES[idx]}" in
+            cask) return 0 ;;
+            core) command -v brew &>/dev/null || return 0 ;;
+        esac
+        [[ "${NAMES[idx]}" == openjdk ]] && return 0
+    done
+    return 1
+}
+
+ask_password() {
+    /usr/bin/sudo -n true 2>/dev/null && return 0   # already unlocked
+    bell_schedule &
+    local alert=$! status kids
+    /usr/bin/sudo -v -p "  ${BOLD}Your Mac password${RESET} (needed by some installs): "
+    status=$?
+    # Stop the bells once answered (children first listed, so no "Terminated" noise)
+    kids=$(pgrep -P "$alert"); kill "$alert" 2>/dev/null
+    [[ -n "$kids" ]] && kill $kids 2>/dev/null
+    wait "$alert" 2>/dev/null
+    return $status
+}
+
+if [[ "$DRY_RUN" != true ]] && needs_password; then
+    echo
+    if ask_password; then
+        # Keep sudo unlocked until the script ends, so installs don't ask again
+        ( while kill -0 $$ 2>/dev/null; do /usr/bin/sudo -n true; sleep 50; done ) 2>/dev/null &
+        SUDO_KEEPALIVE=$!
+        trap 'kill "$SUDO_KEEPALIVE" 2>/dev/null' EXIT
+    else
+        fail "No password given: installs that need it will ask again or fail"
+    fi
+fi
+
 # --- Installers ------------------------------------------------------------------------------
 INSTALLED=(); SKIPPED=(); FAILED=()
 
